@@ -37,6 +37,12 @@ test('searches, then reads an article as Markdown', async () => {
   assert.ok(article.includes(`Source: ${link}`));
 });
 
+test('search respects the limit and returns [] when nothing matches', async () => {
+  assert.equal((await content.searchArticles('sample', 5)).length, 2);
+  assert.equal((await content.searchArticles('sample', 1)).length, 1);
+  assert.deepEqual(await content.searchArticles('zzzz', 5), []);
+});
+
 test('returns structured state details, and a readable error for unknown states', async () => {
   const client = await connect();
   const mi: any = await client.callTool({ name: 'get_state_details', arguments: { state: 'mi' } });
