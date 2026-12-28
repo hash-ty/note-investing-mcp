@@ -1,4 +1,2 @@
 node_modules/
 .env*
-# Never commit real site content
-data/private/

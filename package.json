@@ -1,25 +1,22 @@
 {
   "name": "note-investing-mcp",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "description": "Example MCP server for a mortgage-note knowledge base",
   "scripts": {
     "test": "tsx --test test/*.test.ts",
-    "start": "tsx src/stdio.ts",
-    "http": "tsx src/http.ts",
+    "start": "tsx dev/stdio.ts",
     "typecheck": "tsc"
   },
-  "keywords": [],
-  "author": "",
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@modelcontextprotocol/node": "^2.1.3",
     "@modelcontextprotocol/server": "^2.6.0",
-    "tsx": "^4.23.16",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
 }
