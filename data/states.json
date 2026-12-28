@@ -1,0 +1,14 @@
+{
+  "MI": {
+    "name": "Michigan",
+    "foreclosureProcess": "PLACEHOLDER",
+    "timeline": "PLACEHOLDER",
+    "typicalCost": "PLACEHOLDER",
+    "securityInstrument": "PLACEHOLDER",
+    "taxSaleType": "PLACEHOLDER",
+    "redemption": "PLACEHOLDER",
+    "deficiencyJudgment": "PLACEHOLDER",
+    "sourceUrl": "https://example.com/states/michigan",
+    "asOf": "2026-01-01"
+  }
+}
