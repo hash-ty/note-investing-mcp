@@ -8,7 +8,8 @@ export const ArticleSummary = z.object({
   url: z.string(),
 });
 
-const field = z.string().nullable();
+// Keep describe() before nullable(): it makes Zod emit anyOf instead of a type array, which some clients reject.
+const field = z.string().describe('As published on the source page').nullable();
 
 export const StateDetails = z.object({
   name: z.string(),

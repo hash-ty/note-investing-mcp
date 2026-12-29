@@ -28,6 +28,13 @@ test('lists the three tools', async () => {
   assert.deepEqual(tools.map(t => t.name).sort(), ['get_article', 'get_state_details', 'search_articles']);
 });
 
+test('tool schemas use anyOf for nullable fields, not type arrays', async () => {
+  const { tools } = await (await connect()).listTools();
+  assert.doesNotMatch(JSON.stringify(tools), /"type":\[/);
+  const state: any = tools.find(t => t.name === 'get_state_details')?.outputSchema;
+  assert.deepEqual(state.properties.timeline.anyOf.map((s: any) => s.type), ['string', 'null']);
+});
+
 test('searches, then reads an article as Markdown', async () => {
   const client = await connect();
   const found: any = await client.callTool({ name: 'search_articles', arguments: { query: 'foreclosure' } });
