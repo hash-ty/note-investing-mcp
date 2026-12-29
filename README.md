@@ -37,13 +37,15 @@ If your site already uses zod 3, this upgrades it, so check your own schemas aft
 
 ### 3. Check that it runs
 
-Start your site with `npm run dev`, then in another terminal:
+In your Next.js project (not this repo, which has no site to run), start the site with `npm run dev`. Leave it running, then in another terminal:
 
 ```sh
 npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport http --method tools/call --tool-name get_state_details --tool-arg state=MI
 ```
 
-You should see the placeholder Michigan record.
+You should see the placeholder Michigan record. If you get `fetch failed`, the site isn't running or is on a different port: use the URL that `npm run dev` prints.
+
+No site yet? See [Try it without a website](#try-it-without-a-website).
 
 ### 4. Connect your content
 
@@ -75,9 +77,17 @@ To remove the feature, delete `app/mcp` and `lib/mcp`.
 
 ## Try it without a website
 
+From a clone of this repo:
+
 ```sh
 npm install
 npx @modelcontextprotocol/inspector npx tsx dev/stdio.ts
+```
+
+This opens the MCP Inspector in your browser. Connect, list the tools, then run `get_state_details` with `MI`. To do the same without a browser:
+
+```sh
+npx @modelcontextprotocol/inspector --cli npx tsx dev/stdio.ts --method tools/call --tool-name get_state_details --tool-arg state=MI
 ```
 
 Run the checks with `npm test` and `npm run typecheck`.
